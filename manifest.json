@@ -1,0 +1,25 @@
+{
+  "manifest_version": 3,
+  "name": "Netflix GraphQL Request Blocker",
+  "version": "1.0",
+  "description": "Blocks specific Netflix GraphQL requests containing CLCSInterstitial operation",
+  "permissions": [
+    "storage",
+    "activeTab"
+  ],
+  "host_permissions": [
+    "https://web.prod.cloud.netflix.com/*",
+    "https://*.netflix.com/*"
+  ],
+  "content_scripts": [
+    {
+      "matches": ["https://web.prod.cloud.netflix.com/*", "https://*.netflix.com/*"],
+      "js": ["content.js"],
+      "run_at": "document_start",
+      "world": "MAIN"
+    }
+  ],
+  "action": {
+    "default_title": "Netflix Request Blocker"
+  }
+}
